@@ -1,8 +1,23 @@
 {%- set org = { "@type": "Organization", "@id": site.url + "/#org", "name": "LevelCast", "url": site.url + "/", "logo": site.url + "/icon-512.png", "email": site.email } -%}
 {%- set web = { "@type": "WebSite", "@id": site.url + "/#web", "name": "LevelCast", "url": site.url + "/", "inLanguage": ["he", "en"], "publisher": { "@id": site.url + "/#org" } } -%}
 {%- set graph = [org, web] -%}
-{%- if key == 'home' -%}
-{%- set _ = graph.push({ "@type": "MobileApplication", "name": "LevelCast", "operatingSystem": "iOS 17.0 or later", "applicationCategory": "MultimediaApplication", "description": description, "inLanguage": lang, "image": site.url + "/icon-512.png", "publisher": { "@id": site.url + "/#org" } }) -%}
+{#- The app itself, on the home page and on "How it works". Every value comes from the
+    site's own copy (home.json, about, privacy/terms). The description is the lede, not the
+    meta description, which still says "coming soon" (stale: the app is in the App Store
+    since 6.10.2026). No store URL and no price, because no page links to a listing or
+    states a price. Add sameAs/installUrl/offers here once the pages do. -#}
+{%- if key == 'home' or key == 'how' -%}
+{%- set hc = home[lang] -%}
+{%- set feats = [] -%}
+{%- for f in hc.features -%}{%- set _ = feats.push(f.h + ": " + f.p) -%}{%- endfor -%}
+{%- set shots = [] -%}
+{%- for s in hc.shots -%}{%- set _ = shots.push(site.url + "/assets/img/app/" + s.src + "-660.jpg") -%}{%- endfor -%}
+{%- if lang == 'he' -%}
+{%- set maker = { "@type": "Person", "@id": site.url + "/#maker", "name": site.ownerHe, "alternateName": site.author } -%}
+{%- else -%}
+{%- set maker = { "@type": "Person", "@id": site.url + "/#maker", "name": site.author, "alternateName": site.ownerHe } -%}
+{%- endif -%}
+{%- set _ = graph.push({ "@type": "MobileApplication", "@id": site.url + "/#app", "name": "LevelCast", "url": collections.byKey.home[lang] | absolute(site.url), "operatingSystem": "iOS 17.0 or later, Android", "applicationCategory": "MultimediaApplication", "description": hc.lede, "abstract": hc.endP, "featureList": feats, "inLanguage": ["he", "en"], "image": site.url + "/icon-512.png", "screenshot": shots, "author": maker, "publisher": { "@id": site.url + "/#org" } }) -%}
 {%- endif -%}
 {%- if isPost -%}
 {%- set _ = graph.push({ "@type": "BlogPosting", "headline": heading or title, "description": description, "datePublished": page.date | isoDate, "dateModified": page.date | isoDate, "inLanguage": lang, "mainEntityOfPage": page.url | absolute(site.url), "image": (ogImage or ('/assets/img/og-' + lang + '.jpg')) | absolute(site.url), "author": { "@type": "Organization", "name": "LevelCast" }, "publisher": { "@id": site.url + "/#org" } }) -%}
