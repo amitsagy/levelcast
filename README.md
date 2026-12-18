@@ -27,6 +27,7 @@ Do not pass `--force` to wrangler again: the Pages project already exists.
 |---|---|
 | Page shell, header, footer, SEO tags | `src/_includes/layouts/base.njk` |
 | JSON-LD | `src/_includes/partials/jsonld.njk` |
+| llms.txt (summary for AI assistants, built from the same copy) | `src/llms.njk` -> `/llms.txt` |
 | Home page (one template, two languages) | `src/_includes/home.njk` + copy in `src/_data/home.json` |
 | UI strings | `src/_data/t.json` |
 | Pages | `src/he/*.njk`, `src/en/*.njk` (same `key` = translations of each other) |

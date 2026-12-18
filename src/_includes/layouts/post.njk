@@ -24,7 +24,7 @@ layout: layouts/base.njk
       <a class="btn btn--ghost" href="{{ collections.byKey[related][lang] }}">{{ item.label }}</a>
       {%- endif %}{% endfor %}{% endif %}
       {%- if soon !== false %}
-      <span class="soon-pill">{{ T.soon }}</span>
+      <a class="soon-pill" href="{{ site.appStore }}">{{ T.soon }}</a>
       {%- endif %}
     </div>
   </div>

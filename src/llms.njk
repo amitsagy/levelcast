@@ -1,0 +1,66 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+{#- A plain-text summary for AI assistants (https://llmstxt.org). Built from the same
+    copy as the pages (home.json, t.json, each page's description), so it never says
+    anything the site doesn't. Not linked from any page. It leaves out the "coming soon"
+    line on purpose: the app is in the App Store since 6.10.2026 (compliance rule 10). -#}
+{%- macro pageList(lang) -%}
+{%- set T = t[lang] -%}
+{%- for item in T.nav.concat(T.footerNav) %}
+{%- for p in collections.all %}{% if p.data.key == item.key and p.data.lang == lang and not p.data.noindex %}
+- [{{ item.label }}]({{ p.url | absolute(site.url) }}): {{ (home[lang].lede if item.key == 'home' else p.data.description) | safe }}
+{%- endif %}{% endfor %}
+{%- endfor %}
+{%- endmacro -%}
+{%- macro postList(lang) -%}
+{%- for p in collections['posts_' + lang] %}
+- [{{ p.data.heading or p.data.title }}]({{ p.url | absolute(site.url) }}): {{ p.data.description | safe }}
+{%- endfor %}
+{%- endmacro -%}
+{%- macro about(lang) -%}
+{%- set c = home[lang] -%}
+{{ c.lede | safe }}
+
+{{ c.endP | safe }}
+{% for s in c.steps %}
+- {{ s.h | safe }}: {{ s.p | safe }}
+{%- endfor %}
+{% for f in c.features %}
+- {{ f.h | safe }}: {{ f.p | safe }}
+{%- endfor %}
+
+{{ c.privH | safe }}: {{ c.privP | safe }}
+{%- endmacro -%}
+# LevelCast
+
+> {{ t.he.tagline | safe }}
+> {{ t.en.tagline | safe }}
+
+## עברית
+
+{{ about("he") }}
+
+### עמודים
+{{ pageList("he") }}
+
+### בלוג
+{{ postList("he") }}
+
+## English
+
+{{ about("en") }}
+
+### Pages
+{{ pageList("en") }}
+
+### Blog
+{{ postList("en") }}
+
+## Contact
+
+LevelCast מפותחת ומופעלת על ידי {{ site.ownerHe }}, ישראל.
+LevelCast is developed and run by {{ site.author }}, Israel.
+
+{{ site.email }}

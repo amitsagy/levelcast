@@ -122,6 +122,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   border-radius: 999px; border: 1px solid rgb(255 255 255 / .16); color: var(--dim);
   font: 500 .95rem/1 var(--sans); margin: 0; background: rgb(255 255 255 / .03);
 }
+a.soon-pill { text-decoration: none; transition: border-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
+a.soon-pill:hover { color: var(--ink); border-color: rgb(255 255 255 / .4); }
 .soon-pill::before {
   content: ""; inline-size: .5rem; block-size: .5rem; border-radius: 50%; background: var(--hot);
   box-shadow: 0 0 0 4px rgb(255 59 75 / .2);

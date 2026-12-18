@@ -11,8 +11,8 @@ const mark = readFileSync(resolve(root, "src/_includes/partials/mark.njk"), "utf
   .replace("{{ cls or 'mark' }}", "mark");
 
 const variants = {
-  he: { dir: "rtl", lines: ["עוצמה אחידה,", "בלי לגעת בווליום"], sub: "אפליקציית פודקאסטים לאייפון · בקרוב באפ סטור" },
-  en: { dir: "ltr", lines: ["An even volume,", "hands off the knob"], sub: "A podcast app for iPhone.<br>Coming soon to the App Store." },
+  he: { dir: "rtl", lines: ["עוצמה אחידה,", "בלי לגעת בווליום"], sub: "אפליקציית פודקאסטים לאייפון · ב-App Store" },
+  en: { dir: "ltr", lines: ["An even volume,", "hands off the knob"], sub: "A podcast app for iPhone.<br>On the App Store." },
 };
 
 const page = (v) => `<!doctype html><html dir="${v.dir}"><head><meta charset="utf-8"><style>
