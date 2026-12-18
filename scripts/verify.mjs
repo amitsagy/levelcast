@@ -39,8 +39,10 @@ const links = new Set();
     }));
     meta.links.forEach((l) => links.add(new URL(l, base + path).href));
     const isRev = path.includes("reviews");
+    // Guides are Hebrew-only for now: no twin, so no hreflang links at all.
+    const oneLang = path.startsWith("/guides/");
     const good = res.status() === 200 && meta.title && meta.desc.length > 50 && meta.og && meta.h1 === 1 && meta.imgsNoAlt === 0
-      && (isRev ? meta.robots.includes("noindex") : meta.canonical && meta.alts === 3)
+      && (isRev ? meta.robots.includes("noindex") : meta.canonical && meta.alts === (oneLang ? 0 : 3))
       && ((path.startsWith("/en/") ? "en" : "he") === meta.lang)
       && (meta.lang === "he" ? meta.dir === "rtl" : meta.dir === "ltr")
       && errors.length === 0;

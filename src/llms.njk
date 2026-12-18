@@ -19,6 +19,11 @@ eleventyExcludeFromCollections: true
 - [{{ p.data.heading or p.data.title }}]({{ p.url | absolute(site.url) }}): {{ p.data.description | safe }}
 {%- endfor %}
 {%- endmacro -%}
+{%- macro guideList(lang) -%}
+{%- for p in collections.all %}{% if p.data.guide and p.data.lang == lang and not p.data.noindex %}
+- [{{ p.data.heading or p.data.title }}]({{ p.url | absolute(site.url) }}): {{ p.data.description | safe }}
+{%- endif %}{% endfor %}
+{%- endmacro -%}
 {%- macro about(lang) -%}
 {%- set c = home[lang] -%}
 {{ c.lede | safe }}
@@ -47,6 +52,9 @@ eleventyExcludeFromCollections: true
 
 ### בלוג
 {{ postList("he") }}
+
+### מדריכים
+{{ guideList("he") }}
 
 ## English
 
