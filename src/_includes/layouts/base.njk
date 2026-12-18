@@ -24,7 +24,7 @@
 <meta name="theme-color" content="{{ site.themeColor }}">
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="LevelCast">
-<meta property="og:type" content="{{ 'article' if isPost else 'website' }}">
+<meta property="og:type" content="{{ 'article' if (isPost or guide) else 'website' }}">
 <meta property="og:locale" content="{{ T.locale }}">
 <meta property="og:title" content="{{ ogTitle or title }}">
 <meta property="og:description" content="{{ description }}">

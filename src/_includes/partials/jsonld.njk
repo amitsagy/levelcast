@@ -22,6 +22,10 @@
 {%- if isPost -%}
 {%- set _ = graph.push({ "@type": "BlogPosting", "headline": heading or title, "description": description, "datePublished": page.date | isoDate, "dateModified": page.date | isoDate, "inLanguage": lang, "mainEntityOfPage": page.url | absolute(site.url), "image": (ogImage or ('/assets/img/og-' + lang + '.jpg')) | absolute(site.url), "author": { "@type": "Organization", "name": "LevelCast" }, "publisher": { "@id": site.url + "/#org" } }) -%}
 {%- endif -%}
+{#- Guide pages (front matter `guide: true`): an Article by the maker, published by LevelCast. -#}
+{%- if guide -%}
+{%- set _ = graph.push({ "@type": "Article", "headline": heading or title, "description": description, "datePublished": page.date | isoDate, "dateModified": page.date | isoDate, "inLanguage": lang, "mainEntityOfPage": page.url | absolute(site.url), "image": (ogImage or ('/assets/img/og-' + lang + '.jpg')) | absolute(site.url), "author": { "@type": "Person", "@id": site.url + "/#maker", "name": site.ownerHe if lang == 'he' else site.author, "alternateName": site.author if lang == 'he' else site.ownerHe }, "publisher": { "@id": site.url + "/#org" } }) -%}
+{%- endif -%}
 {%- if faq -%}
 {%- set qs = [] -%}
 {%- for f in faq -%}{%- set _ = qs.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }) -%}{%- endfor -%}
