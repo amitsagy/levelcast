@@ -98,7 +98,7 @@
       {% set cls = "brand__mark" %}{% include "partials/mark.njk" %}
       <p class="site-footer__tag">{{ T.tagline }}</p>
       {%- if soon !== false %}
-      <p class="soon-pill">{{ T.soon }}</p>
+      <a class="soon-pill" href="{{ site.appStore }}">{{ T.soon }}</a>
       {%- endif %}
     </div>
     <nav class="site-footer__nav" aria-label="{{ T.footerMenu }}">
