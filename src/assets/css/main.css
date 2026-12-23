@@ -496,6 +496,9 @@ span[dir="ltr"] { white-space: nowrap; }
 .faq summary::after { content: "+"; color: var(--hot); font-size: 1.3rem; line-height: 1; transition: transform var(--dur-1); }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { padding: 0 1.3rem 1.2rem; margin: 0; }
+.faq details p.faq__more { padding-top: 0; margin-top: -.3rem; }
+.home-faq .faq { max-width: 44rem; }
+.home-faq .faq details p { color: var(--dim); }
 .contact-card a { display: inline-block; padding: .9rem 1.3rem; border-radius: 14px; background: var(--raised); border: 1px solid var(--line); text-decoration: none; }
 .is-legal .prose p, .is-legal .prose li { font-size: 1rem; }
 .post .prose p { font-size: 1.12rem; line-height: 1.8; }
