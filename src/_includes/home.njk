@@ -142,6 +142,30 @@
 </section>
 {%- endif %}
 
+{#- FAQ. Native <details>, no JS. Hebrew only for now (the guide it links to has no
+    English twin). The same questions go into the FAQPage JSON-LD (partials/jsonld.njk). -#}
+{%- if c.faq %}
+<section class="section section--tight home-faq" id="faq">
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="eyebrow">{{ c.faqEyebrow }}</p>
+      <h2>{{ c.faqH }}</h2>
+    </header>
+    <div class="faq reveal">
+      {%- for f in c.faq %}
+      <details>
+        <summary>{{ f.q }}</summary>
+        <p>{{ f.a }}</p>
+        {%- if f.more and L[f.more][lang] %}
+        <p class="faq__more"><a class="link-arrow" href="{{ L[f.more][lang] }}">{{ c.faqMore }}</a></p>
+        {%- endif %}
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
 {#- END. Dawn road; the drive is over and nobody touched the knob. -#}
 <section class="band band--dawn">
   <div class="band__bg" data-depth="0.34" aria-hidden="true">
